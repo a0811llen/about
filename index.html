@@ -179,17 +179,20 @@ try{const s=JSON.parse(localStorage.getItem("allen-filters")||"null");if(s)F=Obj
 const saveF=()=>{try{localStorage.setItem("allen-filters",JSON.stringify(F))}catch(e){}};
 
 function slice(){
-  const keys=Object.keys(SECTIONS),c=200,R=176,r=34;let out=`<circle cx="200" cy="200" r="192" fill="#f6f1df"/>`;
+  const keys=Object.keys(SECTIONS),c=200,R=176,r=34;let labels="",css="";let out=`<circle cx="200" cy="200" r="192" fill="#f6f1df"/>`;
   keys.forEach((k,n)=>{
     const a0=(n*90-90)*Math.PI/180,a1=((n+1)*90-90)*Math.PI/180,m=(a0+a1)/2;
     const p=(rad,a)=>`${(c+rad*Math.cos(a)).toFixed(1)} ${(c+rad*Math.sin(a)).toFixed(1)}`;
     const d=`M${p(r,a0)} L${p(R,a0)} A${R} ${R} 0 0 1 ${p(R,a1)} L${p(r,a1)} A${r} ${r} 0 0 0 ${p(r,a0)}Z`;
     let veins="";for(let j=1;j<5;j++){const a=a0+(a1-a0)*j/5;veins+=`<line x1="${p(r+14,a).split(" ")[0]}" y1="${p(r+14,a).split(" ")[1]}" x2="${p(R-18,a).split(" ")[0]}" y2="${p(R-18,a).split(" ")[1]}" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>`}
     const pop=`translate(${(Math.cos(m)*10).toFixed(1)}px,${(Math.sin(m)*10).toFixed(1)}px)`;
-    out+=`<a href="#section-${k}" aria-label="${SECTIONS[k].name}" style="--pop:${pop}"><path d="${d}" fill="${SECTIONS[k].hex}" stroke="#f6f1df" stroke-width="8"/><g pointer-events="none" style="transform:var(--pop)">${veins}</g></a>`;
+    const S=SECTIONS[k],w=Math.max(S.name.length*9+36,150),lx=Math.min(Math.max(c+112*Math.cos(m),w/2+8),400-w/2-8),ly=c+112*Math.sin(m);
+    labels+=`<g class="lb lb-${k}" transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)})"><rect x="${-w/2}" y="-34" width="${w}" height="68" rx="14" fill="#fffdf6" stroke="#16201c" stroke-opacity=".15"/><text y="-8" text-anchor="middle" font-size="16" font-weight="800" fill="#16201c">${S.name}</text><text y="16" text-anchor="middle" font-size="13" fill="#5a6660" font-family="Noto Sans TC,sans-serif">${S.zh} · ${bySec(k).length} entries</text></g>`;
+    css+=`svg:has(a[data-k=${k}]:hover) .lb-${k},svg:has(a[data-k=${k}]:focus-visible) .lb-${k}{opacity:1;transform:translate(${lx.toFixed(1)}px,${(ly-6).toFixed(1)}px)}`;
+    out+=`<a href="#section-${k}" data-k="${k}" aria-label="${S.name}" style="--pop:${pop}"><path d="${d}" fill="${SECTIONS[k].hex}" stroke="#f6f1df" stroke-width="8"/><g pointer-events="none" style="transform:var(--pop)">${veins}</g></a>`;
   });
   out+=`<circle cx="200" cy="200" r="${r-6}" fill="#f6f1df"/><circle cx="200" cy="200" r="190" fill="none" stroke="#d8cfa8" stroke-width="4"/>`;
-  return `<svg viewBox="0 0 400 400" role="img" aria-label="Four sections of experience">${out}</svg>`;
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Four areas of experience"><style>.lb{opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}${css}</style>${out}<g>${labels}</g></svg>`;
 }
 
 function home(){
@@ -207,15 +210,7 @@ function home(){
       <div class="legend">${Object.entries(SECTIONS).map(([k,s])=>`<a href="#section-${k}"><b style="background:${s.hex}"></b>${s.name}<small>${bySec(k).length}</small></a>`).join("")}</div>
     </div>
   </div></section>
-  <section class="band"><div class="wrap">
-    <div class="stats">
-      <div><strong>112K</strong><span>page views for a lesson-kit launch at Junyi Academy, YoY +310%</span></div>
-      <div><strong>2×</strong><span>Instagram follower growth in one quarter at Junyi Academy</span></div>
-      <div><strong>18K+</strong><span>participants engaged in a nationwide e-learning competition</span></div>
-      <div><strong>200+</strong><span>participants across Xplore workshops and credited courses</span></div>
-    </div>
-  </div></section>
-  <section class="band" style="padding-top:0"><div class="wrap two">
+  <section class="band"><div class="wrap two">
     <div><h2>About</h2>
       <p>With an interdisciplinary background in Foreign Languages and Communication Studies, I bring cultural insight and communicative precision to my work. From founding an organization to taking the stage to lecture on different issues, these experiences have equipped me to engage with audiences from multiple perspectives.</p>
       <p>I blend strategic thinking with adaptability, focusing on marketing experiences that truly resonate. My mission is simple: to make every project a step toward positive and lasting change.</p>
