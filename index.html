@@ -43,8 +43,8 @@ html{scroll-padding-top:72px}
   <a class="brand" href="#home"><i aria-hidden="true"></i>Allen Chen</a>
   <nav aria-label="Main">
     <a href="#home" data-r="home">Home</a>
-    <a href="#areas" data-r="section">Experience</a>
-    <a href="#explore" data-r="explore">Skills</a>
+    <a href="#experience" data-r="section">Experience</a>
+    <a href="#skills" data-r="explore">Skills</a>
   </nav>
 </div></header>
 
@@ -169,7 +169,7 @@ const SKILLS=["Brand Strategy","Brand Marketing","Consumer Insight","Data Analys
 const SKZH={"Brand Strategy":"品牌策略","Brand Marketing":"品牌行銷","Consumer Insight":"消費者洞察","Data Analysis":"數據分析","Applied Statistics for Communication":"傳播應用統計","Digital Marketing":"數位行銷","Social Media Marketing":"社群媒體行銷","Nonprofit Marketing":"非營利組織行銷","WordPress Design":"WordPress 設計","Project Management":"專案管理","Team Leadership":"團隊領導","Public Speaking":"公開演講","Interpersonal Communication":"人際溝通","Interviewing":"採訪","Teaching":"教學"};
 const EMAIL="allenlh.chen@gmail.com";
 const skCount=k=>ITEMS.filter(i=>i.skills.includes(k)).length;
-const goSkill=k=>{F={q:"",sec:"",type:"",skill:k,sort:"new"};saveF();location.hash="explore"};
+const goSkill=k=>{F={q:"",sec:"",type:"",skill:k,sort:"new"};saveF();location.hash="skills"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=document.getElementById("app");
 const bySec=k=>ITEMS.filter(i=>i.sec===k).sort((a,b)=>b.sort-a.sort);
@@ -204,7 +204,7 @@ function home(){
       <h1>Liang-Hsun Allen Chen<br><span class="tc" style="font-weight:700;opacity:.8">陳亮勲</span></h1>
       <p class="lead">I enjoy crafting brands that touch hearts through emotional appeal, believing that great marketing is about authentically responding to audience aspirations.</p>
       <div class="meta"><span>NCCU Communication MA</span><span>Ex-Ogilvy Strategy Intern</span><span>Taipei, Taiwan</span></div>
-      <div class="cta"><a class="btn" href="#explore">Browse by skill</a><a class="btn ghost" href="https://www.linkedin.com/in/liang-hsun-allen-chen/">LinkedIn</a><a class="btn ghost" href="mailto:${EMAIL}">${EMAIL}</a></div>
+      <div class="cta"><a class="btn" href="#skills">Browse by skill</a><a class="btn ghost" href="https://www.linkedin.com/in/liang-hsun-allen-chen/">LinkedIn</a><a class="btn ghost" href="mailto:${EMAIL}">${EMAIL}</a></div>
     </div>
     <div class="slice"><div class="fig">${slice()}</div>
       <div class="legend">${Object.entries(SECTIONS).map(([k,s])=>`<a href="#section-${k}"><b style="background:${s.hex}"></b>${s.name}<small>${bySec(k).length}</small></a>`).join("")}</div>
@@ -225,7 +225,7 @@ function home(){
     <div class="frow">${SKILLS.map(k=>{const n=skCount(k);return n?`<button class="tag" data-skill="${esc(k)}">${esc(k)}<span class="mut" style="margin-inline-start:6px">${n}</span></button>`:`<span class="tag" title="${SKZH[k]}">${esc(k)}</span>`}).join("")}</div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
-    <div class="secthead"><h2>Selected experience</h2><a class="tag" href="#explore">See all ${ITEMS.length} entries</a></div>
+    <div class="secthead"><h2>Selected experience</h2><a class="tag" href="#skills">See all ${ITEMS.length} entries</a></div>
     <div class="grid">${feat.map(card).join("")}</div>
   </div></section>`;
   document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>goSkill(b.dataset.skill)));
@@ -272,7 +272,7 @@ function item(id){
   const s=SECTIONS[i.sec],sib=bySec(i.sec),n=sib.indexOf(i),prev=sib[n-1],next=sib[n+1];
   const related=ITEMS.filter(x=>x!==i&&x.skills.some(k=>i.skills.includes(k))).slice(0,3);
   app.innerHTML=`<section class="band"><div class="wrap">
-    <div class="crumb"><a href="#home">Home</a>/<a href="#areas">Experience</a>/<a href="#section-${i.sec}">${s.name}</a>/<span>${esc(i.org)}</span></div>
+    <div class="crumb"><a href="#home">Home</a>/<a href="#experience">Experience</a>/<a href="#section-${i.sec}">${s.name}</a>/<span>${esc(i.org)}</span></div>
     <div class="detail">
       <article>
         <p style="margin:0 0 10px;font-weight:700;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${s.color}"></span>${esc(i.type)}</p>
@@ -287,18 +287,18 @@ function item(id){
         <dl><dt>Period</dt><dd>${esc(i.period)}</dd><dt>Where</dt><dd>${esc(i.place)}</dd><dt>Area</dt><dd><a href="#section-${i.sec}">${s.name}</a></dd></dl>
         ${i.skills.length?`<div><strong style="font-size:14px">Skills</strong><div class="frow" style="margin-top:8px">${i.skills.map(k=>`<button class="tag" data-skill="${esc(k)}" title="${SKZH[k]||""}">${esc(k)}</button>`).join("")}</div></div>`:""}
         ${related.length?`<div><strong style="font-size:14px">Related</strong>${related.map(r=>`<p style="margin:8px 0 0"><a href="#item-${r.id}">${esc(r.title)}</a><br><span class="mut" style="font-size:14px">${esc(r.org)}</span></p>`).join("")}</div>`:""}
-        <a class="btn" href="#explore" style="justify-content:center">Back to Skills</a>
+        <a class="btn" href="#skills" style="justify-content:center">Back to Skills</a>
       </aside>
     </div>
   </div></section>`;
-  document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:b.dataset.skill,sort:"new"};saveF();location.hash="explore"}));
+  document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:b.dataset.skill,sort:"new"};saveF();location.hash="skills"}));
 }
 
 function section(k){
   const s=SECTIONS[k];if(!s)return notFound();
   const list=bySec(k),skills=[...new Set(list.flatMap(i=>i.skills))];
   app.innerHTML=`<section class="band"><div class="wrap">
-    <div class="crumb"><a href="#home">Home</a>/<a href="#areas">Experience</a>/<span>${s.name}</span></div>
+    <div class="crumb"><a href="#home">Home</a>/<a href="#experience">Experience</a>/<span>${s.name}</span></div>
     <div class="shead" style="background:${s.hex}">
       <div><h1>${s.name}</h1><p class="tc" style="font-weight:700;margin-top:6px">${s.zh}</p><p>${s.desc}</p></div>
       <div class="n" aria-label="${list.length} entries">${list.length}<div style="font-size:14px;font-weight:600">entries</div></div>
@@ -307,9 +307,9 @@ function section(k){
     <ol class="tl">${list.map(i=>`<li><time>${esc(i.period.split(" · ")[0])}${i.period.includes("Undergraduate")?"<small>Undergraduate</small>":""}</time><a href="#item-${i.id}"><h3>${esc(i.title)}</h3><span class="mut">${esc(i.org)}</span><p style="margin:6px 0 0">${esc(i.summary)}</p></a></li>`).join("")}</ol>
     ${skills.length?`<h2 style="font-size:22px;margin-top:32px">Skills in this section</h2><div class="frow" style="margin-top:12px">${skills.map(x=>`<button class="tag" data-skill="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
     <h2 style="font-size:22px;margin-top:32px">Other areas</h2>
-    <div class="tabs">${Object.entries(SECTIONS).filter(([x])=>x!==k).map(([x,o])=>`<a class="tag" href="#section-${x}"><span class="dot" style="background:${o.hex};margin-inline-end:8px"></span>${o.name}</a>`).join("")}<a class="tag" href="#explore">Browse all</a></div>
+    <div class="tabs">${Object.entries(SECTIONS).filter(([x])=>x!==k).map(([x,o])=>`<a class="tag" href="#section-${x}"><span class="dot" style="background:${o.hex};margin-inline-end:8px"></span>${o.name}</a>`).join("")}<a class="tag" href="#skills">Browse all</a></div>
   </div></section>`;
-  document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:b.dataset.skill,sort:"new"};saveF();location.hash="explore"}));
+  document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:b.dataset.skill,sort:"new"};saveF();location.hash="skills"}));
 }
 
 function areas(){
@@ -328,9 +328,9 @@ function notFound(){app.innerHTML=`<section class="band"><div class="wrap empty"
 function route(){
   const h=location.hash.slice(1)||"home";let r="home";
   if(h==="home")home();
-  else if(h==="explore"){r="explore";explore()}
-  else if(h==="areas"){r="section";areas()}
-  else if(h.startsWith("item-")){r="explore";item(h.slice(5))}
+  else if(h==="skills"||h==="explore"){r="explore";explore()}
+  else if(h==="experience"||h==="areas"){r="section";areas()}
+  else if(h.startsWith("item-")){r="section";item(h.slice(5))}
   else if(h.startsWith("section-")){r="section";section(h.slice(8))}
   else notFound();
   document.querySelectorAll(".nav nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
