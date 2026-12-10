@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liang-Hsun Allen Chen</title>
+<meta name="claude:search" content="A multi-page personal portfolio website for a brand strategy and marketing graduate student. Visitors move between a homepage, a searchable and filterable experience explorer, detail pages for each role, and section pages grouping work by theme. It has a warm white ground, a deep teal band and a citrus-slice graphic used as navigation. Similar to a personal CV site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, precise, quietly confident: a strategist's portfolio, not a template
+   IDEA: a citrus cross-section: one person, four segments of work, each opens into its own page
+   PICTURE: an SVG bergamot slice whose four wedges are the four sections (clickable)
+   COLOUR and TYPE: warm white, deep teal field, bergamot yellow accent; Hanken Grotesk + Noto Sans TC
+   LAYOUT: sticky top nav; hash-routed pages (home, explore, item, section) in one file */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#111816);--ink:light-dark(#16201c,#e9eee9);--mut:light-dark(#5a6660,#a1aca6);--line:light-dark(#e3e2da,#26312d);--card:light-dark(#ffffff,#18221e);--field:light-dark(#22473f,#1a3a33);--fieldink:#f3f1e8;--acc:#f0b44c;--acc2:light-dark(#8a5a0b,#f3c56f);--s1:#f0b44c;--s2:#e58a5b;--s3:#9cc3a4;--s4:#d9cf7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.2vw,34px);font-weight:800}h3{font-size:19px;font-weight:700}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.mut{color:var(--mut)}.tc{font-family:"Noto Sans TC",sans-serif}
+.tag{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;font-family:inherit}
+.tag:hover{border-color:var(--ink)}.tag[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;font-size:18px;margin-inline-end:auto;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand i{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--s1) 0 25%,var(--s2) 0 50%,var(--s3) 0 75%,var(--s4) 0);display:inline-block}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a.on{background:var(--ink);color:var(--bg)}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#home"><i aria-hidden="true"></i>Allen Chen</a>
+  <nav aria-label="Main">
+    <a href="#home" data-r="home">Home</a>
+    <a href="#explore" data-r="explore">Explore</a>
+    <a href="#section-strategy" data-r="section">Sections</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--field);color:var(--fieldink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;max-width:58ch;opacity:.92}
+.hero .kicker{color:var(--acc);font-weight:700;margin:0 0 12px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .meta span{border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 12px;font-size:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:#1d1606}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.slice{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}
+.slice .fig{position:relative;width:min(100%,420px);aspect-ratio:1}
+.slice svg{position:absolute;inset:0;width:100%;height:100%}
+.slice svg a path{transition:transform .35s ease}
+.slice svg a:hover path,.slice svg a:focus path{transform:var(--pop)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,420px)}
+.legend a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.07);min-height:44px;font-size:15px}
+.legend a b{width:12px;height:12px;border-radius:50%;flex:none}
+.legend small{opacity:.7;margin-inline-start:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--card);padding:18px}
+.stats strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1}
+.stats span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.card:hover{border-color:var(--ink)}
+.card .top{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.card p{margin:0;font-size:15px;color:var(--mut)}
+.secthead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+</style>
+<main id="app" class="wrap" style="max-width:none"></main>
+
+<style>
+.filters{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.frow>span{font-size:14px;font-weight:700;width:72px}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.crumb{font-size:14px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.crumb a{text-decoration:none;font-weight:600;color:var(--ink)}
+.detail{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
+.detail ul{padding-inline-start:20px;margin:0}.detail li{margin:0 0 10px;max-width:68ch}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.side dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.side dt{color:var(--mut)}.side dd{margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:22px 0}
+.figs div{border-inline-start:4px solid var(--acc);padding:6px 12px}
+.figs strong{font-size:26px;font-weight:800;display:block;line-height:1.1;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mut)}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.pn a{border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;min-height:44px}
+.pn a:last-child{text-align:end}.pn small{display:block;color:var(--mut)}
+.shead{border-radius:18px;padding:clamp(22px,4vw,40px);color:#1b1a12;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.shead p{max-width:62ch;margin:10px 0 0}
+.shead .n{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.tl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:700;font-size:14px;white-space:nowrap}
+.tl a{text-decoration:none}.tl a:hover h3{text-decoration:underline}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px);font-size:14px;color:var(--mut)}
+</style>
+<footer><div class="wrap">
+  <span>Liang-Hsun Allen Chen · 陳亮勲 · Taipei, Taiwan</span>
+  <span><a href="https://www.linkedin.com/in/liang-hsun-allen-chen/">linkedin.com/in/liang-hsun-allen-chen</a></span>
+</div></footer>
+
+<script>
+{
+const SECTIONS={
+  strategy:{name:"Brand & Strategy",zh:"品牌策略與行銷",color:"var(--s1)",hex:"#f0b44c",desc:"Agency strategy work and nonprofit brand marketing: consumer insight, case research, campaign planning and channel management."},
+  teaching:{name:"Teaching & Leadership",zh:"教學與領導",color:"var(--s2)",hex:"#e58a5b",desc:"Co-founding a student organization, building credited courses, leading teaching teams and assisting university marketing courses."},
+  campus:{name:"Campus & Storytelling",zh:"校園專案與敘事",color:"var(--s3)",hex:"#9cc3a4",desc:"Student-led marketing, publicity and events, plus on-camera broadcasting, where storytelling met real audiences."},
+  credentials:{name:"Degrees & Credentials",zh:"學歷與認證",color:"var(--s4)",hex:"#d9cf7a",desc:"Degrees in communication and foreign languages, language certificates, academic honours and languages."}
+};
+const ITEMS=[
+{id:"ogilvy",sec:"strategy",type:"Internship",title:"Strategy Intern (Project-T)",org:"Ogilvy Taiwan",period:"Jul – Aug 2026 · 2 mos",sort:202607,place:"Taipei · On-site",summary:"Consumer insight and brand strategy (消費者洞察和品牌策略).",bullets:["Contributed to a winning new-business pitch by supporting early-stage strategic research.","Researched local and international case studies to support strategic direction.","Conducted preliminary analysis of consumer data and insights that supported the team's strategic narrative."],figs:[],skills:["Consumer Insight","Brand Strategy","Strategic Research"],feat:1},
+{id:"junyi",sec:"strategy",type:"Internship",title:"Brand Marketing Intern",org:"Junyi Academy 均一平台教育基金會",period:"Jul 2024 – Jul 2025 · 1 yr 1 mo",sort:202407,place:"Taipei · Hybrid",summary:"Brand marketing for a nonprofit education platform, across web launches, nationwide campaigns and owned social channels.",bullets:["Drove 2× Instagram follower growth in a single quarter, exceeding the entire previous year, through creative, collaborative campaign planning.","Led ownership of a new-semester lesson-kit webpage launch with 10+ external collaborators; targeted social campaigns contributed to 112K page views (YoY +310%).","Promoted a nationwide e-learning competition through webpage creation and thematic storytelling, engaging 18K+ participants.","Led theme ideation and co-planned content for a nationwide e-learning winter camp, lifting participation 26% YoY.","Converted LINE OA post reach into donation revenue through targeted messaging.","Co-managed FB, IG, LINE OA and Threads (content planning, audience interaction, weekly analytics).","Hosted an internship-sharing live session rated 4.6/5."],figs:[["2×","IG followers in one quarter"],["112K","page views, YoY +310%"],["18K+","competition participants"],["+26%","winter camp participation YoY"]],skills:["Social Media Marketing","Nonprofit Marketing","Project Management","Storytelling"],feat:1},
+{id:"xplore-course",sec:"teaching",type:"Leadership",title:"Credit Course Project Manager / Tutor",org:"Xplore",period:"Jan – Jun 2025 · 6 mos",sort:202501,place:"Hsinchu · On-site",summary:"Project management for a credited Life Design course run with a professor at NYCU.",bullets:["Led overall project tasks and timeline planning to ensure the course launched smoothly.","Collaborated with 10+ team members and the professor to ensure consistent weekly course delivery.","Influenced 25+ participants, achieving an average course satisfaction rating of 9/10."],figs:[["25+","participants"],["9/10","avg. satisfaction"]],skills:["Project Management","Teaching"]},
+{id:"xplore-founder",sec:"teaching",type:"Leadership",title:"Co-Founder / Lecture & Administration Leader",org:"Xplore 人生夢工廠",period:"Aug 2023 – Jun 2025 · 1 yr 11 mos",sort:202308,place:"Hsinchu · Self-employed",summary:"Xplore is a student-initiated organization at NYCU that promotes Life Design issues and offers related courses on campus.",bullets:["Lecture & Program Development: conducted 8+ workshops and initiated 2 credited courses with professors at NYCU, influencing 200+ participants with an average satisfaction rating of 9/10.","Leadership: led a team of 4 in lecture and administration, establishing a team system to ensure operational stability and long-term growth; shifted one-off tasks into standardized, replicable systems.","Podcast Production & Storytelling: increased brand visibility through podcast storytelling, achieving 50+ listens per episode from a niche audience."],figs:[["8+","workshops"],["2","credited courses"],["200+","participants"],["9/10","avg. satisfaction"]],skills:["Project Management","Teaching","Leadership","Podcast","Storytelling"],feat:1},
+{id:"ta-cb",sec:"teaching",type:"Teaching",title:"Teaching Assistant, Consumer Behavior",org:"National Chengchi University",period:"Fall 2026",sort:202609,place:"Taipei",summary:"Teaching assistant for the undergraduate Consumer Behavior course.",bullets:[],figs:[],skills:["Teaching","Consumer Insight"]},
+{id:"ta-brand",sec:"teaching",type:"Teaching",title:"Teaching Assistant, Brand Strategy and Practice",org:"National Chengchi University",period:"Spring 2026",sort:202602,place:"Taipei",summary:"Teaching assistant for the Brand Strategy and Practice course.",bullets:[],figs:[],skills:["Teaching","Brand Strategy"]},
+{id:"worldpassport",sec:"teaching",type:"Volunteer",title:"Head Teaching Assistant, English Summer Camp",org:"World Passport",period:"Jun 2022 – Aug 2023 · 1 yr 3 mos",sort:202206,place:"Volunteer · Education",summary:"Head TA for an English summer camp of 20+ teachers and 400+ students.",bullets:["Led 30+ TAs, overseeing curriculum design, ensuring teaching quality, and resolving student issues to foster an enjoyable learning environment."],figs:[["30+","TAs led"],["400+","students"]],skills:["Leadership","Teaching"]},
+{id:"dreammore",sec:"teaching",type:"Volunteer",title:"Online Mentor of Career Coaching",org:"DreamMore Project",period:"Sep – Dec 2024 · 4 mos",sort:202409,place:"Volunteer · Education",summary:"Online career mentoring for junior high and high school students.",bullets:["Used the Holland Code test to guide students in searching for and reading online resources.","Facilitated professional interviews to support students' career exploration."],figs:[],skills:["Teaching","Mentoring"]},
+{id:"smm-workshop",sec:"teaching",type:"Teaching",title:"Teaching Assistant, Social Media Management Workshop",org:"NYCU",period:"Undergraduate, 2021 – 2025",sort:202100,place:"Hsinchu",summary:"Workshops on practical social media skills.",bullets:["Gave workshops on social media copywriting, infographic design and interview techniques."],figs:[],skills:["Teaching","Social Media Marketing"]},
+{id:"nycu-sa",sec:"campus",type:"Campus",title:"Marketing Member, Student Association of NYCU",org:"Student Association of NYCU (ChiaoTung branch)",period:"Undergraduate, 2021 – 2025",sort:202101,place:"Hsinchu",summary:"Marketing for the university-wide student association.",bullets:["Designed and sold commemorative merchandise, implementing OMO marketing strategies, achieving 350+ units sold.","Created campus policy explanation Facebook posts, receiving an average of 200+ likes per post."],figs:[["350+","units sold"],["200+","avg. likes per post"]],skills:["OMO Marketing","Social Media Marketing"]},
+{id:"glass",sec:"campus",type:"Campus",title:"Publicity Leader, The Glass Menagerie",org:"Graduation Drama Production of DFL",period:"Undergraduate, 2021 – 2025",sort:202102,place:"Hsinchu",summary:"Publicity for the Department of Foreign Languages graduation drama.",bullets:["Integrated OMO marketing strategies, achieving 160+ tickets sold (100% capacity)."],figs:[["160+","tickets sold"],["100%","capacity"]],skills:["OMO Marketing","Storytelling"],feat:1},
+{id:"dfl-sa",sec:"campus",type:"Campus",title:"Activities Planning Coordinator",org:"Student Association of DFL",period:"Undergraduate, 2021 – 2025",sort:202103,place:"Hsinchu",summary:"Event planning and publicity for the department student association.",bullets:["Led activities planning with 20+ members for the orientation camp, engaging 50+ participants.","Led publicity for the student Drama Cup, winning the Online Popularity Award."],figs:[["20+","members"],["50+","participants"]],skills:["Event Planning","Leadership"]},
+{id:"anchor",sec:"campus",type:"Honor",title:"3rd Place, 2024 National Anchor Match of FJU",org:"Student Association of JCS, FJU",period:"Jun 2024",sort:202406,place:"Award",summary:"Competition in live news broadcasting, weather broadcasting and on-the-scene reporting.",bullets:[],figs:[],skills:["Broadcasting","Storytelling"]},
+{id:"nccu-ma",sec:"credentials",type:"Degree",title:"Master of Arts, Communication Studies",org:"National Chengchi University",period:"2025 – 2028",sort:202509,place:"Taipei",summary:"Graduate study in communication, with a focus on brand strategy and brand marketing.",bullets:[],figs:[],skills:["Brand Strategy","Brand Marketing"]},
+{id:"nycu-ba",sec:"credentials",type:"Degree",title:"Bachelor of Arts, Foreign Languages and Literature / Communication and Technology Interdisciplinary Program",org:"National Yang Ming Chiao Tung University",period:"2021 – 2025",sort:202109,place:"Hsinchu",summary:"An interdisciplinary degree combining foreign languages with communication and technology.",bullets:[],figs:[],skills:["Project Management","Social Media Marketing"]},
+{id:"excellence",sec:"credentials",type:"Honor",title:"Certificate of Excellence (Academic)",org:"National Yang Ming Chiao Tung University",period:"Nov 2024",sort:202411,place:"Award",summary:"Academic honour awarded by NYCU.",bullets:[],figs:[],skills:[]},
+{id:"toeic",sec:"credentials",type:"Certificate",title:"TOEIC Gold Certificate",org:"TOEIC Program Taiwan · Chun Shin",period:"Nov 2024",sort:202411,place:"Certificate",summary:"English proficiency certificate.",bullets:[],figs:[],skills:["English"]},
+{id:"jlpt",sec:"credentials",type:"Certificate",title:"Japanese-Language Proficiency Test N4",org:"Japan-Taiwan Exchange Association",period:"Jan 2026",sort:202601,place:"Certificate",summary:"Japanese proficiency certificate.",bullets:[],figs:[],skills:["Japanese"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app");
+const bySec=k=>ITEMS.filter(i=>i.sec===k).sort((a,b)=>b.sort-a.sort);
+const card=i=>`<a class="card" href="#item-${i.id}"><div class="top"><span class="dot" style="background:${SECTIONS[i.sec].color}"></span>${esc(i.type)} · ${esc(i.period)}</div><h3>${esc(i.title)}</h3><p>${esc(i.org)}</p></a>`;
+let F={q:"",sec:"",type:"",skill:"",sort:"new"};
+try{const s=JSON.parse(localStorage.getItem("allen-filters")||"null");if(s)F=Object.assign(F,s)}catch(e){}
+const saveF=()=>{try{localStorage.setItem("allen-filters",JSON.stringify(F))}catch(e){}};
+
+function slice(){
+  const keys=Object.keys(SECTIONS),c=200,R=176,r=34;let out=`<circle cx="200" cy="200" r="192" fill="#f6f1df"/>`;
+  keys.forEach((k,n)=>{
+    const a0=(n*90-90)*Math.PI/180,a1=((n+1)*90-90)*Math.PI/180,m=(a0+a1)/2;
+    const p=(rad,a)=>`${(c+rad*Math.cos(a)).toFixed(1)} ${(c+rad*Math.sin(a)).toFixed(1)}`;
+    const d=`M${p(r,a0)} L${p(R,a0)} A${R} ${R} 0 0 1 ${p(R,a1)} L${p(r,a1)} A${r} ${r} 0 0 0 ${p(r,a0)}Z`;
+    let veins="";for(let j=1;j<5;j++){const a=a0+(a1-a0)*j/5;veins+=`<line x1="${p(r+14,a).split(" ")[0]}" y1="${p(r+14,a).split(" ")[1]}" x2="${p(R-18,a).split(" ")[0]}" y2="${p(R-18,a).split(" ")[1]}" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>`}
+    const pop=`translate(${(Math.cos(m)*10).toFixed(1)}px,${(Math.sin(m)*10).toFixed(1)}px)`;
+    out+=`<a href="#section-${k}" aria-label="${SECTIONS[k].name}" style="--pop:${pop}"><path d="${d}" fill="${SECTIONS[k].hex}" stroke="#f6f1df" stroke-width="8"/><g pointer-events="none" style="transform:var(--pop)">${veins}</g></a>`;
+  });
+  out+=`<circle cx="200" cy="200" r="${r-6}" fill="#f6f1df"/><circle cx="200" cy="200" r="190" fill="none" stroke="#d8cfa8" stroke-width="4"/>`;
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Four sections of experience">${out}</svg>`;
+}
+
+function home(){
+  const feat=ITEMS.filter(i=>i.feat);
+  app.innerHTML=`
+  <section class="hero band"><div class="wrap">
+    <div>
+      <p class="kicker">Brand Strategy & Marketing</p>
+      <h1>Liang-Hsun Allen Chen<br><span class="tc" style="font-weight:700;opacity:.8">陳亮勲</span></h1>
+      <p class="lead">I enjoy crafting brands that touch hearts through emotional appeal, believing that great marketing is about authentically responding to audience aspirations.</p>
+      <div class="meta"><span>NCCU Communication MA</span><span>Ex-Ogilvy Strategy Intern</span><span>Taipei, Taiwan</span></div>
+      <div class="cta"><a class="btn" href="#explore">Explore my experience</a><a class="btn ghost" href="https://www.linkedin.com/in/liang-hsun-allen-chen/">LinkedIn</a></div>
+    </div>
+    <div class="slice"><div class="fig">${slice()}</div>
+      <div class="legend">${Object.entries(SECTIONS).map(([k,s])=>`<a href="#section-${k}"><b style="background:${s.hex}"></b>${s.name}<small>${bySec(k).length}</small></a>`).join("")}</div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="stats">
+      <div><strong>112K</strong><span>page views for a lesson-kit launch at Junyi Academy, YoY +310%</span></div>
+      <div><strong>2×</strong><span>Instagram follower growth in one quarter at Junyi Academy</span></div>
+      <div><strong>18K+</strong><span>participants engaged in a nationwide e-learning competition</span></div>
+      <div><strong>200+</strong><span>participants across Xplore workshops and credited courses</span></div>
+    </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div><h2>About</h2>
+      <p>With an interdisciplinary background in Foreign Languages and Communication Studies, I bring cultural insight and communicative precision to my work. From founding an organization to taking the stage to lecture on different issues, these experiences have equipped me to engage with audiences from multiple perspectives.</p>
+      <p>I blend strategic thinking with adaptability, focusing on marketing experiences that truly resonate. My mission is simple: to make every project a step toward positive and lasting change.</p>
+    </div>
+    <div class="tc"><h2>關於我</h2>
+      <p>讓值得被聽見的故事發揮影響力，是我的熱情所在。專注於品牌經營，我擅長運用感性訴求建立連結，使品牌價值能精準且真實地回應受眾渴望。</p>
+      <p>擁有傳播學和外語的跨領域背景，讓我具備敏銳的文化洞察力與溝通優勢。我結合策略思考與靈活的適應力，專注於創造能真正引發共鳴和帶來實際行動的行銷體驗。</p>
+    </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="secthead"><h2>Selected experience</h2><a class="tag" href="#explore">See all ${ITEMS.length} entries</a></div>
+    <div class="grid">${feat.map(card).join("")}</div>
+  </div></section>`;
+}
+
+function explore(){
+  const types=[...new Set(ITEMS.map(i=>i.type))];
+  const skills=[...new Set(ITEMS.flatMap(i=>i.skills))].sort();
+  app.innerHTML=`<section class="band"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a>/<span>Explore</span></div>
+    <h1>Explore experience</h1>
+    <p class="mut">Search and filter every role, project, degree and award.</p>
+    <div class="filters">
+      <input id="q" class="search" type="search" placeholder="Search by keyword, e.g. pitch, podcast, Instagram" aria-label="Search">
+      <div class="frow"><span>Section</span><button class="tag" data-f="sec" data-v="">All</button>${Object.entries(SECTIONS).map(([k,s])=>`<button class="tag" data-f="sec" data-v="${k}">${s.name}</button>`).join("")}</div>
+      <div class="frow"><span>Type</span><button class="tag" data-f="type" data-v="">All</button>${types.map(t=>`<button class="tag" data-f="type" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+      <div class="frow"><span>Skill</span><select id="sk" aria-label="Skill"><option value="">All skills</option>${skills.map(s=>`<option>${esc(s)}</option>`).join("")}</select></div>
+    </div>
+    <div class="bar"><strong id="cnt" aria-live="polite"></strong>
+      <div class="frow"><select id="so" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select><button class="tag" id="rs">Reset filters</button></div></div>
+    <div id="res" class="grid"></div>
+  </div></section>`;
+  const q=document.getElementById("q"),sk=document.getElementById("sk"),so=document.getElementById("so");
+  q.value=F.q;sk.value=F.skill;so.value=F.sort;
+  const run=()=>{
+    document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",F[b.dataset.f]===b.dataset.v));
+    const t=F.q.trim().toLowerCase();
+    let list=ITEMS.filter(i=>(!F.sec||i.sec===F.sec)&&(!F.type||i.type===F.type)&&(!F.skill||i.skills.includes(F.skill))&&(!t||[i.title,i.org,i.summary,i.type,...i.bullets,...i.skills].join(" ").toLowerCase().includes(t)));
+    list.sort(F.sort==="az"?(a,b)=>a.title.localeCompare(b.title):F.sort==="old"?(a,b)=>a.sort-b.sort:(a,b)=>b.sort-a.sort);
+    document.getElementById("cnt").textContent=`${list.length} of ${ITEMS.length} entries`;
+    document.getElementById("res").innerHTML=list.length?list.map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>No matches</h3><p class="mut">Try another keyword or reset the filters.</p></div>`;
+    saveF();
+  };
+  q.addEventListener("input",()=>{F.q=q.value;run()});
+  sk.addEventListener("change",()=>{F.skill=sk.value;run()});
+  so.addEventListener("change",()=>{F.sort=so.value;run()});
+  document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{F[b.dataset.f]=b.dataset.v;run()}));
+  document.getElementById("rs").addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:"",sort:"new"};q.value="";sk.value="";so.value="new";run()});
+  run();
+}
+
+function item(id){
+  const i=ITEMS.find(x=>x.id===id);if(!i)return notFound();
+  const s=SECTIONS[i.sec],sib=bySec(i.sec),n=sib.indexOf(i),prev=sib[n-1],next=sib[n+1];
+  const related=ITEMS.filter(x=>x!==i&&x.skills.some(k=>i.skills.includes(k))).slice(0,3);
+  app.innerHTML=`<section class="band"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a>/<a href="#section-${i.sec}">${s.name}</a>/<span>${esc(i.org)}</span></div>
+    <div class="detail">
+      <article>
+        <p style="margin:0 0 10px;font-weight:700;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${s.color}"></span>${esc(i.type)}</p>
+        <h1>${esc(i.title)}</h1>
+        <p style="font-size:19px;margin:12px 0 0">${esc(i.org)}</p>
+        <p class="mut" style="font-size:17px;max-width:62ch">${esc(i.summary)}</p>
+        ${i.figs.length?`<div class="figs">${i.figs.map(f=>`<div><strong>${esc(f[0])}</strong><span>${esc(f[1])}</span></div>`).join("")}</div>`:""}
+        ${i.bullets.length?`<h2 style="font-size:22px;margin:24px 0 12px">What I did</h2><ul>${i.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+        <div class="pn">${prev?`<a href="#item-${prev.id}"><small>← Previous in ${s.name}</small>${esc(prev.title)}</a>`:"<span></span>"}${next?`<a href="#item-${next.id}"><small>Next in ${s.name} →</small>${esc(next.title)}</a>`:"<span></span>"}</div>
+      </article>
+      <aside class="side">
+        <dl><dt>Period</dt><dd>${esc(i.period)}</dd><dt>Where</dt><dd>${esc(i.place)}</dd><dt>Section</dt><dd><a href="#section-${i.sec}">${s.name}</a></dd></dl>
+        ${i.skills.length?`<div><strong style="font-size:14px">Skills</strong><div class="frow" style="margin-top:8px">${i.skills.map(k=>`<button class="tag" data-skill="${esc(k)}">${esc(k)}</button>`).join("")}</div></div>`:""}
+        ${related.length?`<div><strong style="font-size:14px">Related</strong>${related.map(r=>`<p style="margin:8px 0 0"><a href="#item-${r.id}">${esc(r.title)}</a><br><span class="mut" style="font-size:14px">${esc(r.org)}</span></p>`).join("")}</div>`:""}
+        <a class="btn" href="#explore" style="justify-content:center">Back to Explore</a>
+      </aside>
+    </div>
+  </div></section>`;
+  document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:b.dataset.skill,sort:"new"};saveF();location.hash="explore"}));
+}
+
+function section(k){
+  const s=SECTIONS[k];if(!s)return notFound();
+  const list=bySec(k),skills=[...new Set(list.flatMap(i=>i.skills))];
+  app.innerHTML=`<section class="band"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a>/<span>Sections</span>/<span>${s.name}</span></div>
+    <div class="shead" style="background:${s.hex}">
+      <div><h1>${s.name}</h1><p class="tc" style="font-weight:700;margin-top:6px">${s.zh}</p><p>${s.desc}</p></div>
+      <div class="n" aria-label="${list.length} entries">${list.length}<div style="font-size:14px;font-weight:600">entries</div></div>
+    </div>
+    ${k==="credentials"?`<div class="figs"><div><strong>Chinese</strong><span>Native</span></div><div><strong>English</strong><span>TOEIC Gold</span></div><div><strong>Japanese</strong><span>Elementary · JLPT N4</span></div></div>`:""}
+    <ol class="tl">${list.map(i=>`<li><time>${esc(i.period.split(" · ")[0])}</time><a href="#item-${i.id}"><h3>${esc(i.title)}</h3><span class="mut">${esc(i.org)}</span><p style="margin:6px 0 0">${esc(i.summary)}</p></a></li>`).join("")}</ol>
+    ${skills.length?`<h2 style="font-size:22px;margin-top:32px">Skills in this section</h2><div class="frow" style="margin-top:12px">${skills.map(x=>`<button class="tag" data-skill="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
+    <h2 style="font-size:22px;margin-top:32px">Other sections</h2>
+    <div class="tabs">${Object.entries(SECTIONS).filter(([x])=>x!==k).map(([x,o])=>`<a class="tag" href="#section-${x}"><span class="dot" style="background:${o.hex};margin-inline-end:8px"></span>${o.name}</a>`).join("")}<a class="tag" href="#explore">Explore all</a></div>
+  </div></section>`;
+  document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:b.dataset.skill,sort:"new"};saveF();location.hash="explore"}));
+}
+
+function notFound(){app.innerHTML=`<section class="band"><div class="wrap empty"><h1>Page not found</h1><p><a class="btn" href="#home">Go home</a></p></div></section>`}
+
+function route(){
+  const h=location.hash.slice(1)||"home";let r="home";
+  if(h==="home")home();
+  else if(h==="explore"){r="explore";explore()}
+  else if(h.startsWith("item-")){r="explore";item(h.slice(5))}
+  else if(h.startsWith("section-")){r="section";section(h.slice(8))}
+  else notFound();
+  document.querySelectorAll(".nav nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
