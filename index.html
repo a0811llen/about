@@ -43,8 +43,8 @@ html{scroll-padding-top:72px}
   <a class="brand" href="#home"><i aria-hidden="true"></i>Allen Chen</a>
   <nav aria-label="Main">
     <a href="#home" data-r="home">Home</a>
-    <a href="#explore" data-r="explore">Explore</a>
-    <a href="#section-strategy" data-r="section">Sections</a>
+    <a href="#explore" data-r="explore">Chapters</a>
+    <a href="#areas" data-r="section">Practice Areas</a>
   </nav>
 </div></header>
 
@@ -112,11 +112,21 @@ select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radiu
 .shead p{max-width:62ch;margin:10px 0 0}
 .shead .n{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
 .tl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.tl time{font-weight:700;font-size:14px;white-space:nowrap}
+.tl li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:700;font-size:14px;padding-top:4px}
+.tl time small{display:block;font-weight:400;color:var(--mut)}
 .tl a{text-decoration:none}.tl a:hover h3{text-decoration:underline}
 @media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+@media(max-width:760px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.area{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;background:var(--card);transition:border-color .2s}
+.area:hover{border-color:var(--ink)}
+.aband{padding:22px;color:#1b1a12;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.aband h2{font-size:26px}.aband span{grid-row:2;font-weight:700}.aband b{grid-row:1/3;grid-column:2;font-size:44px;line-height:1}
+.abody{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.abody p{margin:0;color:var(--mut)}.abody ul{margin:0;padding-inline-start:18px;font-size:15px}
+.more{margin-top:auto;font-weight:700}
 footer{border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px);font-size:14px;color:var(--mut)}
 </style>
@@ -143,10 +153,10 @@ const ITEMS=[
 {id:"ta-brand",sec:"teaching",type:"Teaching",title:"Teaching Assistant, Brand Strategy and Practice",org:"National Chengchi University",period:"Spring 2026",sort:202602,place:"Taipei",summary:"Teaching assistant for the Brand Strategy and Practice course.",bullets:[],figs:[],skills:["Teaching","Brand Strategy"]},
 {id:"worldpassport",sec:"teaching",type:"Volunteer",title:"Head Teaching Assistant, English Summer Camp",org:"World Passport",period:"Jun 2022 – Aug 2023 · 1 yr 3 mos",sort:202206,place:"Volunteer · Education",summary:"Head TA for an English summer camp of 20+ teachers and 400+ students.",bullets:["Led 30+ TAs, overseeing curriculum design, ensuring teaching quality, and resolving student issues to foster an enjoyable learning environment."],figs:[["30+","TAs led"],["400+","students"]],skills:["Team Leadership","Teaching"]},
 {id:"dreammore",sec:"teaching",type:"Volunteer",title:"Online Mentor of Career Coaching",org:"DreamMore Project",period:"Sep – Dec 2024 · 4 mos",sort:202409,place:"Volunteer · Education",summary:"Online career mentoring for junior high and high school students.",bullets:["Used the Holland Code test to guide students in searching for and reading online resources.","Facilitated professional interviews to support students' career exploration."],figs:[],skills:["Teaching","Interviewing","Interpersonal Communication"]},
-{id:"smm-workshop",sec:"teaching",type:"Teaching",title:"Teaching Assistant, Social Media Management Workshop",org:"NYCU",period:"Undergraduate, 2021 – 2025",sort:202100,place:"Hsinchu",summary:"Workshops on practical social media skills.",bullets:["Gave workshops on social media copywriting, infographic design and interview techniques."],figs:[],skills:["Teaching","Social Media Marketing","Interviewing"]},
-{id:"nycu-sa",sec:"campus",type:"Campus",title:"Marketing Member, Student Association of NYCU",org:"Student Association of NYCU (ChiaoTung branch)",period:"Undergraduate, 2021 – 2025",sort:202101,place:"Hsinchu",summary:"Marketing for the university-wide student association.",bullets:["Designed and sold commemorative merchandise, implementing OMO marketing strategies, achieving 350+ units sold.","Created campus policy explanation Facebook posts, receiving an average of 200+ likes per post."],figs:[["350+","units sold"],["200+","avg. likes per post"]],skills:["Social Media Marketing","Digital Marketing","Brand Marketing"]},
-{id:"glass",sec:"campus",type:"Campus",title:"Publicity Leader, The Glass Menagerie",org:"Graduation Drama Production of DFL",period:"Undergraduate, 2021 – 2025",sort:202102,place:"Hsinchu",summary:"Publicity for the Department of Foreign Languages graduation drama.",bullets:["Integrated OMO marketing strategies, achieving 160+ tickets sold (100% capacity)."],figs:[["160+","tickets sold"],["100%","capacity"]],skills:["Digital Marketing","Brand Marketing"],feat:1},
-{id:"dfl-sa",sec:"campus",type:"Campus",title:"Activities Planning Coordinator",org:"Student Association of DFL",period:"Undergraduate, 2021 – 2025",sort:202103,place:"Hsinchu",summary:"Event planning and publicity for the department student association.",bullets:["Led activities planning with 20+ members for the orientation camp, engaging 50+ participants.","Led publicity for the student Drama Cup, winning the Online Popularity Award."],figs:[["20+","members"],["50+","participants"]],skills:["Team Leadership","Project Management","Social Media Marketing"]},
+{id:"smm-workshop",sec:"teaching",type:"Teaching",title:"Teaching Assistant, Social Media Management Workshop",org:"NYCU",period:"2021 – 2025 · Undergraduate",sort:202100,place:"Hsinchu",summary:"Workshops on practical social media skills.",bullets:["Gave workshops on social media copywriting, infographic design and interview techniques."],figs:[],skills:["Teaching","Social Media Marketing","Interviewing"]},
+{id:"nycu-sa",sec:"campus",type:"Campus",title:"Marketing Member, Student Association of NYCU",org:"Student Association of NYCU (ChiaoTung branch)",period:"2021 – 2025 · Undergraduate",sort:202101,place:"Hsinchu",summary:"Marketing for the university-wide student association.",bullets:["Designed and sold commemorative merchandise, implementing OMO marketing strategies, achieving 350+ units sold.","Created campus policy explanation Facebook posts, receiving an average of 200+ likes per post."],figs:[["350+","units sold"],["200+","avg. likes per post"]],skills:["Social Media Marketing","Digital Marketing","Brand Marketing"]},
+{id:"glass",sec:"campus",type:"Campus",title:"Publicity Leader, The Glass Menagerie",org:"Graduation Drama Production of DFL",period:"2021 – 2025 · Undergraduate",sort:202102,place:"Hsinchu",summary:"Publicity for the Department of Foreign Languages graduation drama.",bullets:["Integrated OMO marketing strategies, achieving 160+ tickets sold (100% capacity)."],figs:[["160+","tickets sold"],["100%","capacity"]],skills:["Digital Marketing","Brand Marketing"],feat:1},
+{id:"dfl-sa",sec:"campus",type:"Campus",title:"Activities Planning Coordinator",org:"Student Association of DFL",period:"2021 – 2025 · Undergraduate",sort:202103,place:"Hsinchu",summary:"Event planning and publicity for the department student association.",bullets:["Led activities planning with 20+ members for the orientation camp, engaging 50+ participants.","Led publicity for the student Drama Cup, winning the Online Popularity Award."],figs:[["20+","members"],["50+","participants"]],skills:["Team Leadership","Project Management","Social Media Marketing"]},
 {id:"anchor",sec:"campus",type:"Honor",title:"3rd Place, 2024 National Anchor Match of FJU",org:"Student Association of JCS, FJU",period:"Jun 2024",sort:202406,place:"Award",summary:"Competition in live news broadcasting, weather broadcasting and on-the-scene reporting.",bullets:[],figs:[],skills:["Public Speaking","Interviewing"]},
 {id:"nccu-ma",sec:"credentials",type:"Degree",title:"Master of Arts, Communication Studies",org:"National Chengchi University",period:"2025 – 2028",sort:202509,place:"Taipei",summary:"Graduate study in communication, with a focus on brand strategy and brand marketing.",bullets:[],figs:[],skills:["Brand Strategy","Brand Marketing","Applied Statistics for Communication"]},
 {id:"nycu-ba",sec:"credentials",type:"Degree",title:"Bachelor of Arts, Foreign Languages and Literature / Communication and Technology Interdisciplinary Program",org:"National Yang Ming Chiao Tung University",period:"2021 – 2025",sort:202109,place:"Hsinchu",summary:"An interdisciplinary degree combining foreign languages with communication and technology.",bullets:[],figs:[],skills:["Project Management","Social Media Marketing"]},
@@ -191,7 +201,7 @@ function home(){
       <h1>Liang-Hsun Allen Chen<br><span class="tc" style="font-weight:700;opacity:.8">陳亮勲</span></h1>
       <p class="lead">I enjoy crafting brands that touch hearts through emotional appeal, believing that great marketing is about authentically responding to audience aspirations.</p>
       <div class="meta"><span>NCCU Communication MA</span><span>Ex-Ogilvy Strategy Intern</span><span>Taipei, Taiwan</span></div>
-      <div class="cta"><a class="btn" href="#explore">Explore my experience</a><a class="btn ghost" href="https://www.linkedin.com/in/liang-hsun-allen-chen/">LinkedIn</a><a class="btn ghost" href="mailto:${EMAIL}">${EMAIL}</a></div>
+      <div class="cta"><a class="btn" href="#explore">Read the chapters</a><a class="btn ghost" href="https://www.linkedin.com/in/liang-hsun-allen-chen/">LinkedIn</a><a class="btn ghost" href="mailto:${EMAIL}">${EMAIL}</a></div>
     </div>
     <div class="slice"><div class="fig">${slice()}</div>
       <div class="legend">${Object.entries(SECTIONS).map(([k,s])=>`<a href="#section-${k}"><b style="background:${s.hex}"></b>${s.name}<small>${bySec(k).length}</small></a>`).join("")}</div>
@@ -230,12 +240,12 @@ function explore(){
   const types=[...new Set(ITEMS.map(i=>i.type))];
   const skills=SKILLS.filter(skCount);
   app.innerHTML=`<section class="band"><div class="wrap">
-    <div class="crumb"><a href="#home">Home</a>/<span>Explore</span></div>
-    <h1>Explore experience</h1>
+    <div class="crumb"><a href="#home">Home</a>/<span>Chapters</span></div>
+    <h1>Chapters</h1>
     <p class="mut">Search and filter every role, project, degree and award.</p>
     <div class="filters">
       <input id="q" class="search" type="search" placeholder="Search by keyword, e.g. pitch, podcast, Instagram" aria-label="Search">
-      <div class="frow"><span>Section</span><button class="tag" data-f="sec" data-v="">All</button>${Object.entries(SECTIONS).map(([k,s])=>`<button class="tag" data-f="sec" data-v="${k}">${s.name}</button>`).join("")}</div>
+      <div class="frow"><span>Area</span><button class="tag" data-f="sec" data-v="">All</button>${Object.entries(SECTIONS).map(([k,s])=>`<button class="tag" data-f="sec" data-v="${k}">${s.name}</button>`).join("")}</div>
       <div class="frow"><span>Type</span><button class="tag" data-f="type" data-v="">All</button>${types.map(t=>`<button class="tag" data-f="type" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div>
       <div class="frow"><span>Skill</span><select id="sk" aria-label="Skill"><option value="">All skills</option>${skills.map(s=>`<option value="${esc(s)}">${esc(s)} · ${SKZH[s]} (${skCount(s)})</option>`).join("")}</select></div>
     </div>
@@ -267,7 +277,7 @@ function item(id){
   const s=SECTIONS[i.sec],sib=bySec(i.sec),n=sib.indexOf(i),prev=sib[n-1],next=sib[n+1];
   const related=ITEMS.filter(x=>x!==i&&x.skills.some(k=>i.skills.includes(k))).slice(0,3);
   app.innerHTML=`<section class="band"><div class="wrap">
-    <div class="crumb"><a href="#home">Home</a>/<a href="#section-${i.sec}">${s.name}</a>/<span>${esc(i.org)}</span></div>
+    <div class="crumb"><a href="#home">Home</a>/<a href="#areas">Practice Areas</a>/<a href="#section-${i.sec}">${s.name}</a>/<span>${esc(i.org)}</span></div>
     <div class="detail">
       <article>
         <p style="margin:0 0 10px;font-weight:700;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${s.color}"></span>${esc(i.type)}</p>
@@ -279,10 +289,10 @@ function item(id){
         <div class="pn">${prev?`<a href="#item-${prev.id}"><small>← Previous in ${s.name}</small>${esc(prev.title)}</a>`:"<span></span>"}${next?`<a href="#item-${next.id}"><small>Next in ${s.name} →</small>${esc(next.title)}</a>`:"<span></span>"}</div>
       </article>
       <aside class="side">
-        <dl><dt>Period</dt><dd>${esc(i.period)}</dd><dt>Where</dt><dd>${esc(i.place)}</dd><dt>Section</dt><dd><a href="#section-${i.sec}">${s.name}</a></dd></dl>
+        <dl><dt>Period</dt><dd>${esc(i.period)}</dd><dt>Where</dt><dd>${esc(i.place)}</dd><dt>Practice area</dt><dd><a href="#section-${i.sec}">${s.name}</a></dd></dl>
         ${i.skills.length?`<div><strong style="font-size:14px">Skills</strong><div class="frow" style="margin-top:8px">${i.skills.map(k=>`<button class="tag" data-skill="${esc(k)}" title="${SKZH[k]||""}">${esc(k)}</button>`).join("")}</div></div>`:""}
         ${related.length?`<div><strong style="font-size:14px">Related</strong>${related.map(r=>`<p style="margin:8px 0 0"><a href="#item-${r.id}">${esc(r.title)}</a><br><span class="mut" style="font-size:14px">${esc(r.org)}</span></p>`).join("")}</div>`:""}
-        <a class="btn" href="#explore" style="justify-content:center">Back to Explore</a>
+        <a class="btn" href="#explore" style="justify-content:center">Back to Chapters</a>
       </aside>
     </div>
   </div></section>`;
@@ -293,18 +303,29 @@ function section(k){
   const s=SECTIONS[k];if(!s)return notFound();
   const list=bySec(k),skills=[...new Set(list.flatMap(i=>i.skills))];
   app.innerHTML=`<section class="band"><div class="wrap">
-    <div class="crumb"><a href="#home">Home</a>/<span>Sections</span>/<span>${s.name}</span></div>
+    <div class="crumb"><a href="#home">Home</a>/<a href="#areas">Practice Areas</a>/<span>${s.name}</span></div>
     <div class="shead" style="background:${s.hex}">
       <div><h1>${s.name}</h1><p class="tc" style="font-weight:700;margin-top:6px">${s.zh}</p><p>${s.desc}</p></div>
       <div class="n" aria-label="${list.length} entries">${list.length}<div style="font-size:14px;font-weight:600">entries</div></div>
     </div>
     ${k==="credentials"?`<div class="figs"><div><strong>Chinese</strong><span>Native</span></div><div><strong>English</strong><span>TOEIC Gold</span></div><div><strong>Japanese</strong><span>Elementary · JLPT N4</span></div></div>`:""}
-    <ol class="tl">${list.map(i=>`<li><time>${esc(i.period.split(" · ")[0])}</time><a href="#item-${i.id}"><h3>${esc(i.title)}</h3><span class="mut">${esc(i.org)}</span><p style="margin:6px 0 0">${esc(i.summary)}</p></a></li>`).join("")}</ol>
+    <ol class="tl">${list.map(i=>`<li><time>${esc(i.period.split(" · ")[0])}${i.period.includes("Undergraduate")?"<small>Undergraduate</small>":""}</time><a href="#item-${i.id}"><h3>${esc(i.title)}</h3><span class="mut">${esc(i.org)}</span><p style="margin:6px 0 0">${esc(i.summary)}</p></a></li>`).join("")}</ol>
     ${skills.length?`<h2 style="font-size:22px;margin-top:32px">Skills in this section</h2><div class="frow" style="margin-top:12px">${skills.map(x=>`<button class="tag" data-skill="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
-    <h2 style="font-size:22px;margin-top:32px">Other sections</h2>
-    <div class="tabs">${Object.entries(SECTIONS).filter(([x])=>x!==k).map(([x,o])=>`<a class="tag" href="#section-${x}"><span class="dot" style="background:${o.hex};margin-inline-end:8px"></span>${o.name}</a>`).join("")}<a class="tag" href="#explore">Explore all</a></div>
+    <h2 style="font-size:22px;margin-top:32px">Other practice areas</h2>
+    <div class="tabs">${Object.entries(SECTIONS).filter(([x])=>x!==k).map(([x,o])=>`<a class="tag" href="#section-${x}"><span class="dot" style="background:${o.hex};margin-inline-end:8px"></span>${o.name}</a>`).join("")}<a class="tag" href="#explore">All chapters</a></div>
   </div></section>`;
   document.querySelectorAll("[data-skill]").forEach(b=>b.addEventListener("click",()=>{F={q:"",sec:"",type:"",skill:b.dataset.skill,sort:"new"};saveF();location.hash="explore"}));
+}
+
+function areas(){
+  app.innerHTML=`<section class="band"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a>/<span>Practice Areas</span></div>
+    <h1>Practice areas</h1>
+    <p class="mut" style="max-width:62ch">My experience grouped into four areas. Open one to see every role, project and credential in it.</p>
+    <div class="agrid">${Object.entries(SECTIONS).map(([k,s])=>{const l=bySec(k);return `<a class="area" href="#section-${k}">
+      <div class="aband" style="background:${s.hex}"><h2>${s.name}</h2><span class="tc">${s.zh}</span><b>${l.length}</b></div>
+      <div class="abody"><p>${s.desc}</p><ul>${l.slice(0,3).map(i=>`<li>${esc(i.title)}</li>`).join("")}</ul><span class="more">View ${s.name} →</span></div></a>`}).join("")}</div>
+  </div></section>`;
 }
 
 function notFound(){app.innerHTML=`<section class="band"><div class="wrap empty"><h1>Page not found</h1><p><a class="btn" href="#home">Go home</a></p></div></section>`}
@@ -313,6 +334,7 @@ function route(){
   const h=location.hash.slice(1)||"home";let r="home";
   if(h==="home")home();
   else if(h==="explore"){r="explore";explore()}
+  else if(h==="areas"){r="section";areas()}
   else if(h.startsWith("item-")){r="explore";item(h.slice(5))}
   else if(h.startsWith("section-")){r="section";section(h.slice(8))}
   else notFound();
